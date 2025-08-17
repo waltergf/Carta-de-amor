@@ -1,0 +1,191 @@
+:root{
+  --bg: #fff6f8;
+  --card: #ffffff;
+  --ink: #2b2b2b;
+  --soft: #ffdee6;
+  --accent: #ff4d6d;
+  --shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+*{ box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(40vw 40vw at -10% -10%, #ffeef4, transparent 60%),
+    radial-gradient(30vw 30vw at 110% -10%, #ffe3ec, transparent 60%),
+    radial-gradient(50vw 50vw at 50% 120%, #fff0f5, transparent 60%),
+    var(--bg);
+  line-height: 1.6;
+}
+
+.page{
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.card{
+  width: min(880px, 92%);
+  margin: 8vh auto 4vh auto;
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: clamp(18px, 3vw, 36px);
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-wrap{
+  position: relative;
+  aspect-ratio: 16/9;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--soft);
+  margin-bottom: 18px;
+}
+
+.photo{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.80) contrast(0.90);
+}
+
+.heart{
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  font-size: clamp(22px, 3vw, 36px);
+  color: var(--accent);
+  animation: pop 2.2s infinite ease-in-out;
+  text-shadow: 0 2px 8px rgba(255,77,109,.25);
+}
+
+@keyframes pop {
+  0%, 100% { transform: scale(1); opacity: .9; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+
+.title{
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.2;
+  margin: 6px 0 10px;
+  letter-spacing: .2px;
+}
+
+.name{
+  color: var(--accent);
+  background: linear-gradient(90deg, #ff7aa2, #ff4d6d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.message {
+  font-family: "MedievalSharp", cursive;
+  font-size: clamp(18px, 1.8vw, 20px);
+  margin: 0 0 14px;
+}
+.message::first-letter {
+  font-size: 2.8em;
+  font-weight: bold;
+  float: left;
+  line-height: 1;
+  margin-right: 6px;
+  font-family: "MedievalSharp", cursive;
+  color: var(--accent);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+}
+
+.closing {
+  font-family: "MedievalSharp", cursive;
+  font-size: clamp(18px, 1.8vw, 20px);
+  margin: 0 0 22px;
+}
+
+.signature{
+  font-weight: 600;
+}
+
+.actions{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn{
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 8px 18px rgba(255,77,109,.25);
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+  display: inline-block;
+}
+
+.btn:hover{ transform: translateY(-2px); }
+
+.btn:active{ transform: translateY(0); opacity: .85; }
+
+.btn.outline{
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  box-shadow: none;
+}
+
+.footer{
+  text-align: center;
+  color: #9a9a9a;
+  font-size: 14px;
+  padding: 24px 0 40px;
+}
+
+.animated-name {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.animated-name span {
+  display: inline-block;
+  font-family: "Playfair Display", Georgia, serif;
+  background: linear-gradient(90deg, #ff7aa2, #ff4d6d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bounce 1.5s infinite ease-in-out;
+}
+
+/* Retraso para cada letra */
+.animated-name span:nth-child(1) { animation-delay: 0s; }
+.animated-name span:nth-child(2) { animation-delay: 0.2s; }
+.animated-name span:nth-child(3) { animation-delay: 0.3s; }
+.animated-name span:nth-child(4) { animation-delay: 0.4s; }
+.animated-name span:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.video-wrap {
+  max-width: 700px; /* tamaño máximo */
+  margin: 30px auto; /* centra el video */
+  border-radius: 20px;
+  overflow: hidden; /* para que los bordes redondeados funcionen */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); /* sombra elegante */
+  transform: scale(1);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;}
